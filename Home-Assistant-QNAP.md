@@ -1,6 +1,4 @@
 ### Docker-compose
-
-
     version: '3'
     services:
       homeassistant:
@@ -25,3 +23,7 @@
         restart: always
 
 
+###
+[ ] HA
+[ ] MQTT
+[ ]Caddy
