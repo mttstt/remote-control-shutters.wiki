@@ -12,7 +12,7 @@
           - /dev/ttyUSB1:/dev/ttyUSB1
           - /dev/ttyACM0:/dev/ttyACM0
         restart: always
-          network_mode: host
+        network_mode: host
       mosquitto:
         container_name: mosquitto
         image: eclipse-mosquitto:latest
