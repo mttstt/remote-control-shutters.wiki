@@ -1,26 +1,29 @@
 ### Docker-compose
-    version: '3'
-    services:
-      homeassistant:
-        container_name: home-assistant
-        image: homeassistant/home-assistant:latest
-        volumes:
-          - /HAconfig:/config
-          - /etc/localtime:/etc/localtime:ro
-        devices:
-          - /dev/ttyUSB0:/dev/ttyUSB0
-          - /dev/ttyUSB1:/dev/ttyUSB1
-          - /dev/ttyACM0:/dev/ttyACM0
-        restart: always
-        network_mode: host
-      mosquitto:
-        container_name: mosquitto
-        image: eclipse-mosquitto:latest
-        volumes:
-          - /mosqitto/config:/mosquitto/config
-          - /mosquitto/data:/mosquitto/data
-          - /mosquitto/log:/mosquitto/log
-        restart: always
+version: '3'
+services:
+  mqtt:
+    container_name: MQTT
+    restart: unless-stopped
+    image: eclipse-mosquitto
+    volumes:
+      - /Public/home-container/mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - /Public/home-container/mosquitto/config/log:/mosquitto/log
+      - /Public/home-container/mosquitto/data:/mosquitto/data
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+   homeassistant:
+    container_name: home-assistant
+    restart: unless-stopped
+    image: homeassistant/home-assistant    
+    devices:
+      - /dev/ttyACM0:/dev/ttyACM0
+    volumes:
+      - /Public/VM/home-container/hass-config:/config
+    network_mode: host
+    privileged: true
+
 
 
 ###
