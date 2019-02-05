@@ -5,7 +5,7 @@
 - [ ] Caddy configuration
 
 
-####  Docker-compose HA+MQTT+... to be tested
+####  Docker-compose HA+MQTT+... (to be tested)
     version: '3'
     services:
       mqtt:
@@ -35,7 +35,7 @@
 #### Disable redirect port 80 on Qnap
 Enable QNAP web server service and change the port (e-g- 80 -->81). Now TCP 80 port is not more redirected.
 
-#### Caddy Server reverse proxy
+#### Caddy Server reverse proxy (to be tested)
 Edit /etc/Caddyfile:
 
     smaxxx.dlinkddns.com {
