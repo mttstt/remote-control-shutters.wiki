@@ -38,7 +38,7 @@ Enable QNAP web server service and change the port (e-g- 80 -->81). Now TCP 80 p
 #### Caddy Server reverse proxy
 Edit /etc/Caddyfile:
 
-    smatteo.dlinkddns.com {
+    smaxxx.dlinkddns.com {
         proxy / localhost:8123 {
             websocket
             transparent
