@@ -40,7 +40,7 @@ Enable QNAP web server service and change the port (e-g- 80 -->81). Now TCP 80 p
 Mount volume:
 /srv
 /root/.caddy
-/etc
+oppure no (/etc/Caddyfile)
 
 Networking: Host
 ACME_AGREE: TRUE
