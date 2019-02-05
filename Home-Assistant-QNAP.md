@@ -36,9 +36,18 @@
 Enable QNAP web server service and change the port (e-g- 80 -->81). Now TCP 80 port is not more redirected.
 
 #### Caddy Server reverse proxy (to be tested)
+
+Mount volume:
+/srv
+/root/.caddy
+/etc
+
+Networking: Host
+ACME_AGREE: TRUE
+
 Edit /etc/Caddyfile:
 
-    smaxxx.dlinkddns.com {
+    smaxxx.dlinkddns.com:7000 {
         proxy / localhost:8123 {
             websocket
             transparent
