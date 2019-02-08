@@ -51,7 +51,7 @@ ACME_AGREE: TRUE
 
 Edit /etc/Caddyfile:
 
-    smaxxx.dlinkddns.com:80 {
+    smaxxx.dlinkddns.com {
         proxy / 192.168.1.108:8123 {
             websocket
             transparent
