@@ -40,22 +40,40 @@ services:
   mosquitto:
     container_name: mosquitto
     image: eclipse-mosquitto:latest
+    restart: always
     ports:
       - 1883:1883
     volumes:
       - /share/Public/container-station-data/mosquitto/config:/mosquitto/config
       - /share/Public/container-station-data/mosquitto/data:/mosquitto/data
       - /share/Public/container-station-data/mosquitto/log:/mosquitto/log
+    network_mode: 
+      "host"
   homeassistant:
     container_name: home-assistant
     image: homeassistant/home-assistant:latest
+    restart: always
     ports:
       - 8123:8123
     volumes:
       - /share/Public/container-station-data/homeassistant:/config
     depends_on:
       - mosquitto
-
+    network_mode: 
+      "host"
+  caddy:
+    container_name: caddy:latest
+    image: caddy:latest
+    restart: always
+    environment:
+      - ACME_AGREE=false
+      - ENABLE_TELEMETRY=false
+      - PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    volumes:
+      - /share/Public/container-station-data/caddy:/etc/caddy
+    command: ["--conf", "/etc/caddy/Caddyfile", "--log", "stdout", "--agree=false"]
+    network_mode: 
+      "host"
 ----------------
 
 
