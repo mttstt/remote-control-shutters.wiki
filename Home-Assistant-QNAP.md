@@ -62,8 +62,8 @@ services:
     network_mode: 
       "host"
   caddy:
-    container_name: caddy:latest
-    image: caddy:latest
+    container_name: caddy
+    image: abiosoft/caddy:latest
     restart: always
     environment:
       - ACME_AGREE=false
