@@ -31,6 +31,34 @@
         network_mode: host
         privileged: true
 
+------------------
+
+
+version: '3'
+
+services:
+  mosquitto:
+    container_name: mosquitto
+    image: eclipse-mosquitto:latest
+    ports:
+      - 1883:1883
+    volumes:
+      - /share/Public/container-station-data/mosquitto/config:/mosquitto/config
+      - /share/Public/container-station-data/mosquitto/data:/mosquitto/data
+      - /share/Public/container-station-data/mosquitto/log:/mosquitto/log
+  homeassistant:
+    container_name: home-assistant
+    image: homeassistant/home-assistant:latest
+    ports:
+      - 8123:8123
+    volumes:
+      - /share/Public/container-station-data/homeassistant:/config
+    depends_on:
+      - mosquitto
+
+----------------
+
+
 
 #### Disable redirect port 80 on Qnap
 Enable QNAP web server service and change the port (e-g- 80 -->81). Now TCP 80 port is not more redirected.
