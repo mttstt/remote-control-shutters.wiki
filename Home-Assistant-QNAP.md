@@ -64,3 +64,9 @@ Edit /etc/Caddyfile:
         }
         log stdout
     }
+
+#### Eclipse-mosquittoconfiguration Server reverse proxy
+/mosquitto/config	/share/Public/container-station-data/mosquitto/config	
+/mosquitto/data	/share/Public/container-station-data/mosquitto/data	
+/mosquitto/log	/share/Public/container-station-data/mosquitto/log	
+
