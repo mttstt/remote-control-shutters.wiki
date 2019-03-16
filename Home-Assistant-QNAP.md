@@ -21,7 +21,8 @@
         ports:
           - 8123:8123
         volumes:
-          - /share/Public/container-station-data/homeassistant:/config``
+          - /share/Public/container-station-data/homeassistant:/config
+          - /etc/localtime:/etc/localtime:ro
         depends_on:
           - mosquitto
         network_mode:
