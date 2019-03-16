@@ -37,8 +37,6 @@ services:
     volumes:
       - /share/Public/container-station-data/caddy/etc:/etc/caddy
       - /share/Public/container-station-data/caddy/srv:/srv
-      - /share/Public/container-station-data/caddy/.root:/root/.caddy
-
     command: ["--conf", "/etc/caddy/Caddyfile", "--log", "stdout", "--agree=false"]
     network_mode: 
       "host"
