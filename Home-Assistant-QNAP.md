@@ -37,7 +37,7 @@ Enable QNAP web server service and change the port (e-g- 80 -->81). Now TCP 80 p
 
 #### Caddy configuration Server reverse proxy  (to be tested)
 
-Command: --conf /etc/Caddyfile --log stdout --agree=$ACME_AGREE  (-ca https://acme-staging-v02.api.letsencrypt.org/directory )
+Command: --conf /etc/Caddyfile --log stdout --agree=$ACME_AGREE --restart always (-ca https://acme-staging-v02.api.letsencrypt.org/directory )
 
 Entrypoint: /bin/parent caddy
 
