@@ -56,10 +56,11 @@ ENABLE_TELEMETRY	false
 PATH	/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin	
 
 Edit /etc/Caddyfile:
-`    smaxxx.dlinkddns.com {`
-        `proxy / 192.168.1.108:8123 {`
-            `websocket`
-            `transparent`
-        `}`
-        `log stdout`
-    `}`
+
+     smaxxx.dlinkddns.com {
+        proxy / 192.168.1.108:8123 {
+            websocket
+            transparent
+        }
+        log stdout
+    }
