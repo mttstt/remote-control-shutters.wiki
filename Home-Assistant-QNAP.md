@@ -31,14 +31,14 @@ services:
     image: abiosoft/caddy:latest
     restart: always
     environment:
-      - ACME_AGREE=false
+      - ACME_AGREE=true
       - ENABLE_TELEMETRY=false
       - PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     volumes:
       - /share/Public/container-station-data/caddy/etc:/etc/caddy
       - /share/Public/container-station-data/caddy/srv:/srv
       - /share/Public/container-station-data/caddy/.root:/root/.caddy
-    command: ["--conf", "/etc/caddy/Caddyfile", "--log", "stdout", "--agree=false"]
+    command: ["--conf", "/etc/caddy/Caddyfile", "--log", "stdout"]
     network_mode: 
       "host"
 
