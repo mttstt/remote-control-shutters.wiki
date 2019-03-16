@@ -1,4 +1,4 @@
-####  Docker-compose HA+MQTT+Caddy
+####  QNAP: docker-compose HomeAssistant + Mosquitto + Caddy
 
     version: '3'
     services:
@@ -63,7 +63,8 @@ ACME_AGREE	false
 ENABLE_TELEMETRY	false	
 PATH	/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin	
 
-Edit /etc/Caddyfile:
+
+#### /etc/Caddyfile:
 
      smaxxx.dlinkddns.com {
         proxy / 192.168.1.108:8123 {
