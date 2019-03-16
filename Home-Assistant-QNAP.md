@@ -37,13 +37,15 @@ Enable QNAP web server service and change the port (e-g- 80 -->81). Now TCP 80 p
 
 #### Caddy configuration Server reverse proxy
 
-Docker: latest-no-stats
+Docker Version: no-stats
 
-Command: --conf /etc/Caddyfile --log stdout --agree=$ACME_AGREE --restart always (-ca https://acme-staging-v02.api.letsencrypt.org/directory )
+Command: --conf /etc/caddy/Caddyfile --log stdout --agree=$ACME_AGREE --restart always 
+	
+(-ca https://acme-staging-v02.api.letsencrypt.org/directory )
 
 Entrypoint: /bin/parent caddy
 
-Mount volume:
+Volume from host:
 /etc/caddy	/share/Public/container-station-data/caddy
 
 Networking: HOST
