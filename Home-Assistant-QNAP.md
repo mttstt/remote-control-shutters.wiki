@@ -25,6 +25,8 @@
           - /etc/localtime:/etc/localtime:ro
         depends_on:
           - mosquitto
+        command: 
+          - /config/configurator.py &
         network_mode:
           "host"
       caddy:
