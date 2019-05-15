@@ -23,6 +23,11 @@
         volumes:
           - /share/Public/container-station-data/homeassistant:/config
           - /etc/localtime:/etc/localtime:ro
+
+        ???? line to be tested
+        ENTRYPOINT ["/config/configurator.py", "&"]
+        ???? line to be testd
+
         depends_on:
           - mosquitto
         network_mode:
