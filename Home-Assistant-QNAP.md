@@ -32,8 +32,8 @@ services:
     restart: always
     ports:
       - "3218:3218/tcp"
-    networks:
-      - hass-network
+    network_mode:
+      "host"
     volumes:
       - /share/Public/container-station-data/homeassistant:/config
       - /share/Public/container-station-data/hass-config:/hass-config      
