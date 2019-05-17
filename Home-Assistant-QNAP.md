@@ -1,4 +1,4 @@
-####  QNAP: docker-compose HomeAssistant + Mosquitto + Caddy
+####  QNAP: docker-compose HomeAssistant + Mosquitto + Caddy + Configurator
 
     version: '3'
     services:
