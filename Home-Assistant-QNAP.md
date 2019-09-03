@@ -40,7 +40,7 @@
 	  ftpserver:
 		container_name: ftpserver
 		image: bogem/ftp:latest
-			restart: always
+		restart: always
 		environment:
 		  - FTP_USER=mttstt
 		  - FTP_PASS=mttstt
@@ -50,7 +50,7 @@
 		ports:
 		  - "20:20/tcp"
 		  - "21:21/tcp"
-		  - "47400-47470:47400-47470/tcp"
+		  - "47400-47470:47400-47470"
 		network_mode:
 		  "host"
 	  caddy:
