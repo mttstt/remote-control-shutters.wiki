@@ -46,7 +46,7 @@
 		  - FTP_PASS=mttstt
 		  - PASV_ADDRESS=192.168.1.108
 		volumes:
-		  - /share/Public/container-station-data/webcam:/home/vsftpd
+		  - /share/Public/container-station-data/homeassistant/webcam:/home/vsftpd
 		ports:
 		  - "20:20/tcp"
 		  - "21:21/tcp"
