@@ -36,7 +36,6 @@
 		  "host"
 		volumes:
 		  - /share/Public/container-station-data/homeassistant:/config
-		  - /share/Public/container-station-data/hass-config:/hass-config
 	  ftpserver:
 		container_name: ftpserver
 		image: bogem/ftp:latest
