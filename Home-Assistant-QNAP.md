@@ -29,6 +29,7 @@
 		  "host"
 	  hass-configurator:
 		image: "causticlab/hass-configurator-docker:x86_64"
+                container_name: "hass-configurator"
 		restart: always
 		ports:
 		  - "3218:3218/tcp"
@@ -52,6 +53,16 @@
 		  - "47400-47470:47400-47470"
 		network_mode:
 		  "host"
+          deepstack:
+                container_name: deepstack
+                image: deepquestai/deepstack:noavx
+                environment:
+                  - VISION-DETECTION=True
+                  - API-KEY="53acf098-dbd2-4f90-9aeb-e4de954f65df"
+                volumes:
+                  - /share/Public/container-station-data/localstorage:/datastore
+                ports:
+                  - "5000:5000/tcp"
 	  caddy:
 		container_name: caddy
 		image: abiosoft/caddy:latest
