@@ -1,4 +1,4 @@
-####  QNAP: docker-compose HomeAssistant + Mosquitto + Caddy + Configurator + FtpServer
+####  QNAP: docker-compose HomeAssistant + Mosquitto + Caddy + Configurator + FtpServer  + Deepstack
 
 	version: '3'
 	services:
