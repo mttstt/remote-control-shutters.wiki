@@ -63,6 +63,8 @@
                   - /share/Public/container-station-data/localstorage:/datastore
                 ports:
                   - "5000:5000/tcp"
+		network_mode:
+		  "host"
 	  caddy:
 		container_name: caddy
 		image: abiosoft/caddy:latest
