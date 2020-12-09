@@ -88,6 +88,7 @@ services:
       - /share/Public/container-station-data/caddy/etc:/etc/caddy
       - /share/Public/container-station-data/caddy/srv:/srv
       - /share/Public/container-station-data/caddy/.root:/root/.caddy
+      - "/etc/localtime:/etc/localtime:ro"
     command: ["--conf", "/etc/caddy/Caddyfile", "--log", "stdout", "--agree=true"]
     network_mode:
       "host"
