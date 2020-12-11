@@ -1,4 +1,4 @@
-####  QNAP: docker-compose: HomeAssistant + Mosquitto + Caddy + Configurator + FtpServer  + Deepstack + Doods
+####  QNAP: docker-compose: HomeAssistant + Mosquitto + Caddy + Configurator + FtpServer + Doods
 
 version: '3'
 services:
@@ -53,23 +53,11 @@ services:
       - "47400-47470:47400-47470"
     network_mode:
       "host"
-  deepstack:
-    container_name: deepstack
-    image: deepquestai/deepstack:noavx
-    environment:
-      - VISION-DETECTION=True
-      - API-KEY="53acf098-dbd2-4f90-9aeb-e4de954f65df"
-      - /etc/localtime:/etc/localtime:ro
-    volumes:
-      - /share/Public/container-station-data/deepstack:/datastore
-    ports:
-      - "5000:5000/tcp"
-    network_mode:
-      "host"
   doods:
     container_name: doods
     image: snowzach/doods:noavx
     volumes:
+      - "/etc/localtime:/etc/localtime:ro"
       - /share/Public/container-station-data/doods/models:/opt/doods/models
       - /share/Public/container-station-data/doods/config.yaml:/opt/doods/config.yaml
     ports:
