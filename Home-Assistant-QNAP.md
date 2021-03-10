@@ -14,6 +14,21 @@ services:
       - /share/Container/container-station-data/mosquitto/log:/mosquitto/log
     network_mode:
       "host"
+  rhasspy:
+    restart: always
+    image: rhasspy/rhasspy
+    ports:
+      - 12101:12101
+      - 12333:12333/udp
+    volumes:
+      - /share/Container/container-station-data/rhasspy/profiles:/profiles
+      - /etc/localtime:/etc/localtime:ro
+    devices:
+        - /dev/snd:/dev/snd
+    command: --user-profiles /profiles --profile it
+    tty: true
+    network_mode:
+      "host"
   homeassistant:
     container_name: home-assistant
     image: homeassistant/home-assistant:latest
@@ -65,18 +80,6 @@ services:
       - "8080:8080/tcp"
     network_mode:
       "host"
-  rhasspy:
-    image: "synesthesiam/rhasspy-server:latest"
-    restart: unless-stopped
-    volumes:
-        - "$HOME/.config/rhasspy/profiles:/profiles"
-    ports:
-        - "12101:12101"
-    devices:
-        - "/dev/snd:/dev/snd"
-    command: --user-profiles /profiles --profile en 
-    network_mode:
-      "host"     
   caddy:
     container_name: caddy
     image: abiosoft/caddy:latest
