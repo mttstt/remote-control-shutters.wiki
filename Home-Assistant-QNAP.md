@@ -1,4 +1,4 @@
-####  QNAP: docker-compose: HomeAssistant + Mosquitto + Caddy + Configurator + FtpServer + Doods
+####  QNAP: docker-compose: HomeAssistant + Mosquitto + Caddy + Configurator + FtpServer + Doods + Rhasspy
 
 version: '3'
 services:
@@ -9,9 +9,9 @@ services:
     ports:
       - 1883:1883
     volumes:
-      - /share/Public/container-station-data/mosquitto/config:/mosquitto/config
-      - /share/Public/container-station-data/mosquitto/data:/mosquitto/data
-      - /share/Public/container-station-data/mosquitto/log:/mosquitto/log
+      - /share/Container/container-station-data/mosquitto/config:/mosquitto/config
+      - /share/Container/container-station-data/mosquitto/data:/mosquitto/data
+      - /share/Container/container-station-data/mosquitto/log:/mosquitto/log
     network_mode:
       "host"
   homeassistant:
@@ -21,7 +21,7 @@ services:
     ports:
       - 8123:8123
     volumes:
-      - /share/Public/container-station-data/homeassistant:/config
+      - /share/Container/container-station-data/homeassistant:/config
       - /etc/localtime:/etc/localtime:ro
     depends_on:
       - mosquitto
@@ -36,7 +36,7 @@ services:
     network_mode:
       "host"
     volumes:
-      - /share/Public/container-station-data/homeassistant:/config
+      - /share/Container/container-station-data/homeassistant:/config
   ftpserver:
     container_name: ftpserver
     image: bogem/ftp:latest
@@ -46,7 +46,7 @@ services:
       - FTP_PASS=mttstt
       - PASV_ADDRESS=192.168.1.108
     volumes:
-      - /share/Public/container-station-data/homeassistant/www:/home/vsftpd
+      - /share/Container/container-station-data/homeassistant/www:/home/vsftpd
     ports:
       - "20:20/tcp"
       - "21:21/tcp"
@@ -56,14 +56,27 @@ services:
   doods:
     container_name: doods
     image: snowzach/doods:noavx
+    restart: always
     volumes:
       - "/etc/localtime:/etc/localtime:ro"
-      - /share/Public/container-station-data/doods/models:/opt/doods/models
-      - /share/Public/container-station-data/doods/config.yaml:/opt/doods/config.yaml
+      - /share/Container/container-station-data/doods/models:/opt/doods/models
+      - /share/Container/container-station-data/doods/config.yaml:/opt/doods/config.yaml
     ports:
       - "8080:8080/tcp"
     network_mode:
       "host"
+  rhasspy:
+    image: "synesthesiam/rhasspy-server:latest"
+    restart: unless-stopped
+    volumes:
+        - "$HOME/.config/rhasspy/profiles:/profiles"
+    ports:
+        - "12101:12101"
+    devices:
+        - "/dev/snd:/dev/snd"
+    command: --user-profiles /profiles --profile en 
+    network_mode:
+      "host"     
   caddy:
     container_name: caddy
     image: abiosoft/caddy:latest
@@ -73,9 +86,9 @@ services:
       - ENABLE_TELEMETRY=false
       - PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     volumes:
-      - /share/Public/container-station-data/caddy/etc:/etc/caddy
-      - /share/Public/container-station-data/caddy/srv:/srv
-      - /share/Public/container-station-data/caddy/.root:/root/.caddy
+      - /share/Container/container-station-data/caddy/etc:/etc/caddy
+      - /share/Container/container-station-data/caddy/srv:/srv
+      - /share/Container/container-station-data/caddy/.root:/root/.caddy
       - "/etc/localtime:/etc/localtime:ro"
     command: ["--conf", "/etc/caddy/Caddyfile", "--log", "stdout", "--agree=true"]
     network_mode:
