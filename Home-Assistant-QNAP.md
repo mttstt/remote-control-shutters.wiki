@@ -12,8 +12,6 @@ services:
       - /share/Container/container-station-data/mosquitto/config:/mosquitto/config
       - /share/Container/container-station-data/mosquitto/data:/mosquitto/data
       - /share/Container/container-station-data/mosquitto/log:/mosquitto/log
-    network_mode:
-      "host"
   rhasspy:
     restart: always
     image: rhasspy/rhasspy
@@ -27,8 +25,6 @@ services:
         - /dev/snd:/dev/snd
     command: --user-profiles /profiles --profile it
     tty: true
-    network_mode:
-      "host"
   homeassistant:
     container_name: home-assistant
     image: homeassistant/home-assistant:latest
@@ -40,16 +36,12 @@ services:
       - /etc/localtime:/etc/localtime:ro
     depends_on:
       - mosquitto
-    network_mode:
-      "host"
   hass-configurator:
     image: "causticlab/hass-configurator-docker:x86_64"
     container_name: "hass-configurator"
     restart: always
     ports:
       - "3218:3218/tcp"
-    network_mode:
-      "host"
     volumes:
       - /share/Container/container-station-data/homeassistant:/config
   ftpserver:
@@ -66,8 +58,6 @@ services:
       - "20:20/tcp"
       - "21:21/tcp"
       - "47400-47470:47400-47470"
-    network_mode:
-      "host"
   doods:
     container_name: doods
     image: snowzach/doods:noavx
@@ -78,8 +68,6 @@ services:
       - /share/Container/container-station-data/doods/config.yaml:/opt/doods/config.yaml
     ports:
       - "8080:8080/tcp"
-    network_mode:
-      "host"
   caddy:
     container_name: caddy
     image: abiosoft/caddy:latest
@@ -94,5 +82,3 @@ services:
       - /share/Container/container-station-data/caddy/.root:/root/.caddy
       - "/etc/localtime:/etc/localtime:ro"
     command: ["--conf", "/etc/caddy/Caddyfile", "--log", "stdout", "--agree=true"]
-    network_mode:
-      "host"
