@@ -1,6 +1,6 @@
 ####  QNAP: docker-compose: HomeAssistant + Mosquitto + Caddy + Configurator + FtpServer + Doods + Rhasspy
 
-version: '3'
+version: '3.7'
 services:
   mosquitto:
     container_name: mosquitto
@@ -70,15 +70,20 @@ services:
       - "8080:8080/tcp"
   caddy:
     container_name: caddy
-    image: abiosoft/caddy:latest
-    restart: always
+    image: caddy:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
     environment:
       - ACME_AGREE=true
       - ENABLE_TELEMETRY=false
       - PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     volumes:
-      - /share/Container/container-station-data/caddy/etc:/etc/caddy
-      - /share/Container/container-station-data/caddy/srv:/srv
-      - /share/Container/container-station-data/caddy/.root:/root/.caddy
-      - "/etc/localtime:/etc/localtime:ro"
-    command: ["--conf", "/etc/caddy/Caddyfile", "--log", "stdout", "--agree=true"]
+      - type: bind
+        source: /share/Container/container-station-data/caddy/Caddyfile
+        target: /etc/caddy/Caddyfile
+        read_only: true
+      - /share/Container/container-station-data/caddy/site:/srv
+      - /share/Container/container-station-data/caddy/caddy_data:/data
+      - /share/Container/container-station-data/caddy/caddy_config:/config
