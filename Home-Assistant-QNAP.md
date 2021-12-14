@@ -1,4 +1,4 @@
-####  QNAP: docker-compose: HomeAssistant + Mosquitto + Caddy + Configurator + FtpServer + Doods + Rhasspy
+####  QNAP: docker-compose: HomeAssistant + Mosquitto + Caddy + Configurator + FtpServer + Deepstack + Rhasspy
 
 version: '3.7'
 services:
@@ -33,6 +33,12 @@ services:
       - 8123:8123
     volumes:
       - /share/Container/container-station-data/homeassistant:/config
+      - /share/Multimedia/Audio:/media/Audio:ro
+      - /share/Multimedia/Filmini:/media/Filmini:ro
+      - /share/Multimedia/Foto:/media/Foto:ro
+      - /share/Multimedia/Video:/media/Video:ro
+      - /share/Container/container-station-data/homeassistant/snapshots:/media/webcam:ro
+      - /share/Container/container-station-data/homeassistant/www/FI9805W_C4D6553E74D6/snap:/media/webcam2:ro
       - /etc/localtime:/etc/localtime:ro
     depends_on:
       - mosquitto
@@ -46,28 +52,44 @@ services:
       - /share/Container/container-station-data/homeassistant:/config
   ftpserver:
     container_name: ftpserver
-    image: bogem/ftp:latest
+    image: delfer/alpine-ftp-server
     restart: always
     environment:
-      - FTP_USER=mttstt
-      - FTP_PASS=mttstt
-      - PASV_ADDRESS=192.168.1.108
-    volumes:
-      - /share/Container/container-station-data/homeassistant/www:/home/vsftpd
+      - USERS=mttstt|mttstt
+      - ADDRESS=192.168.1.108
     ports:
-      - "20:20/tcp"
       - "21:21/tcp"
-      - "47400-47470:47400-47470"
-  doods:
-    container_name: doods
-    image: snowzach/doods:noavx
-    restart: always
+      - "21000-21100:21000-21100"
     volumes:
-      - "/etc/localtime:/etc/localtime:ro"
-      - /share/Container/container-station-data/doods/models:/opt/doods/models
-      - /share/Container/container-station-data/doods/config.yaml:/opt/doods/config.yaml
+      - /share/Container/container-station-data/homeassistant/www:/ftp/mttstt
+      - /etc/localtime:/etc/localtime:ro
+  deepstack:
+    container_name: deepstack
+    image: deepquestai/deepstack:cpu-x5-beta
+    restart: always
+    environment:
+      - VISION-DETECTION=True
+      - VISION-FACE=True
+      - VISION-SCENE=False
+    volumes:
+      - /share/Container/container-station-data/deepstack/localstorage:/datastore
+      - /etc/localtime:/etc/localtime:ro
     ports:
-      - "8080:8080/tcp"
+      - "5000:5000/tcp"
+  deepstack_trainer:
+    image: techblog/deepstack-trainer
+    container_name: deepstack_trainer
+    privileged: true
+    restart: always
+    environment:
+      - DEEPSTACK_HOST_ADDRESS=http://192.168.1.108:5000
+      - DEEPSTACK_API_KEY=
+      - MIN_CONFIDANCE=50
+    ports:
+      - "8080:8080/tcp" 
+    volumes:
+      - /share/Container/container-station-data/deepstack-trainer/db:/opt/trainer/db #Database storing the uploaded photos data (Filename, Person name, Date).
+      - /share/Container/container-station-data/deepstack-trainer/uploads:/opt/trainer/photos/uploads #Phisical path for storing the images
   caddy:
     container_name: caddy
     image: caddy:latest
