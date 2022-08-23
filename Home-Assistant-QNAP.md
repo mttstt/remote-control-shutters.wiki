@@ -1,8 +1,19 @@
-####  QNAP: docker-compose: HomeAssistant + Mosquitto + Caddy + Configurator + FtpServer + Deepstack + Rhasspy
+####  QNAP: docker-compose: HomeAssistant + Mosquitto + Caddy + Configurator + FtpServer + Deepstack+Rhasspy+ Portainer
 
 version: '3.7'
 services:
-  mosquitto:
+  portainer:
+    container_name: portainer
+    image: portainer/portainer
+    restart: always
+    ports:
+      - 9000:9000/tcp
+    environment:
+      - TZ=Europe/rome
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /share/Container/container-station-data/portainer:/data
+  mosquitto:     
     container_name: mosquitto
     image: eclipse-mosquitto:latest
     restart: always
@@ -38,7 +49,7 @@ services:
       - /share/Multimedia/Foto:/media/Foto:ro
       - /share/Multimedia/Video:/media/Video:ro
       - /share/Container/container-station-data/homeassistant/snapshots:/media/webcam:ro
-      - /share/Container/container-station-data/homeassistant/www/FI9805W_C4D6553E74D6/snap:/media/webcam2:ro
+      - /share/Container/container-station-data/homeassistant/www/FI9805W_C4D6553E74D6/snap:/media/webcam-giardino:ro
       - /etc/localtime:/etc/localtime:ro
     depends_on:
       - mosquitto
@@ -90,6 +101,17 @@ services:
     volumes:
       - /share/Container/container-station-data/deepstack-trainer/db:/opt/trainer/db #Database storing the uploaded photos data (Filename, Person name, Date).
       - /share/Container/container-station-data/deepstack-trainer/uploads:/opt/trainer/photos/uploads #Phisical path for storing the images
+  deepstack-ui:
+    image: robmarkcole/deepstack-ui:latest
+    container_name: deepstack-ui
+    privileged: true
+    restart: always
+    environment: 
+      - DEEPSTACK_IP=192.168.1.108
+      - DEEPSTACK_PORT=5000
+      - DEEPSTACK_TIMEOUT=30 
+    ports:
+     - "8501:8501"  
   caddy:
     container_name: caddy
     image: caddy:latest
