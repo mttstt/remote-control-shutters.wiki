@@ -1,5 +1,4 @@
 ####  QNAP: docker-compose: HomeAssistant + Mosquitto + Caddy + Configurator + FtpServer + Deepstack+Rhasspy+ Portainer
-
 version: '3.7'
 services:
   portainer:
@@ -13,6 +12,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - /share/Container/container-station-data/portainer:/data
+    network_mode: bridge    
   mosquitto:     
     container_name: mosquitto
     image: eclipse-mosquitto:latest
@@ -23,6 +23,7 @@ services:
       - /share/Container/container-station-data/mosquitto/config:/mosquitto/config
       - /share/Container/container-station-data/mosquitto/data:/mosquitto/data
       - /share/Container/container-station-data/mosquitto/log:/mosquitto/log
+    network_mode: bridge    
   rhasspy:
     restart: always
     image: rhasspy/rhasspy
@@ -36,6 +37,7 @@ services:
         - /dev/snd:/dev/snd
     command: --user-profiles /profiles --profile it
     tty: true
+    network_mode: bridge  
   homeassistant:
     container_name: home-assistant
     image: homeassistant/home-assistant:latest
@@ -53,6 +55,8 @@ services:
       - /etc/localtime:/etc/localtime:ro
     depends_on:
       - mosquitto
+#    dns: 192.168.1.1
+    network_mode: bridge  
   hass-configurator:
     image: "causticlab/hass-configurator-docker:x86_64"
     container_name: "hass-configurator"
@@ -61,6 +65,7 @@ services:
       - "3218:3218/tcp"
     volumes:
       - /share/Container/container-station-data/homeassistant:/config
+    network_mode: bridge
   ftpserver:
     container_name: ftpserver
     image: delfer/alpine-ftp-server
@@ -74,6 +79,7 @@ services:
     volumes:
       - /share/Container/container-station-data/homeassistant/www:/ftp/mttstt
       - /etc/localtime:/etc/localtime:ro
+    network_mode: bridge      
   deepstack:
     container_name: deepstack
     image: deepquestai/deepstack:cpu-x5-beta
@@ -87,6 +93,7 @@ services:
       - /etc/localtime:/etc/localtime:ro
     ports:
       - "5000:5000/tcp"
+    network_mode: bridge      
   deepstack_trainer:
     image: techblog/deepstack-trainer
     container_name: deepstack_trainer
@@ -101,6 +108,7 @@ services:
     volumes:
       - /share/Container/container-station-data/deepstack-trainer/db:/opt/trainer/db #Database storing the uploaded photos data (Filename, Person name, Date).
       - /share/Container/container-station-data/deepstack-trainer/uploads:/opt/trainer/photos/uploads #Phisical path for storing the images
+    network_mode: bridge
   deepstack-ui:
     image: robmarkcole/deepstack-ui:latest
     container_name: deepstack-ui
@@ -111,7 +119,8 @@ services:
       - DEEPSTACK_PORT=5000
       - DEEPSTACK_TIMEOUT=30 
     ports:
-     - "8501:8501"  
+     - "8501:8501"
+    network_mode: bridge
   caddy:
     container_name: caddy
     image: caddy:latest
@@ -131,3 +140,4 @@ services:
       - /share/Container/container-station-data/caddy/site:/srv
       - /share/Container/container-station-data/caddy/caddy_data:/data
       - /share/Container/container-station-data/caddy/caddy_config:/config
+    network_mode: bridge
